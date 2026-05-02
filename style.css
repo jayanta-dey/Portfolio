@@ -1,45 +1,435 @@
-<div class="container py-5">
+/* ================================================
+   Jayanta Portfolio — Enhanced Stylesheet
+   Google Font: Poppins
+   Theme: Professional Dark Navy + Cyan Accent
+   ================================================ */
 
-  <div class="row justify-content-center align-items-center" style="min-height: 70vh;">
-    
-    <div class="col-12 col-lg-10 col-xl-8">
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
-      <div class="card shadow-lg border-0 p-4">
-        
-        <div class="row align-items-center g-4">
+/* ---- CSS Variables ---- */
+:root {
+  --primary:     #0f172a;
+  --accent:      #06b6d4;
+  --accent-dark: #0891b2;
+  --light-bg:    #f0f9ff;
+  --card-bg:     #ffffff;
+  --text-main:   #1e293b;
+  --text-muted:  #64748b;
+  --border:      #e2e8f0;
+  --radius:      14px;
+  --shadow-sm:   0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md:   0 6px 24px rgba(0,0,0,0.10);
+  --shadow-lg:   0 16px 40px rgba(0,0,0,0.14);
+  --transition:  0.3s ease;
+}
 
-          <!-- Image -->
-          <div class="col-md-4 text-center">
-            <img src="https://via.placeholder.com/300"
-                 class="img-fluid rounded-circle"
-                 style="max-width: 200px;"
-                 alt="Profile">
-          </div>
+/* ---- Base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
-          <!-- Info -->
-          <div class="col-md-8">
-            <h2 class="fw-bold mb-2">Jayanta Dey</h2>
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--light-bg);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 
-            <span class="badge bg-primary me-1">CSE Student</span>
-            <span class="badge bg-success">Laravel Developer</span>
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
 
-            <p class="mt-3 fs-5">
-              I am a Computer Science and Engineering student at North South University.
-              I am interested in IT Audit, Data Management, and Information Systems.
-              I have experience in Excel, MySQL, and Laravel.
-            </p>
+/* ================================================
+   ANIMATIONS
+   ================================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(6,182,212,0.4); }
+  70%  { box-shadow: 0 0 0 14px rgba(6,182,212,0); }
+  100% { box-shadow: 0 0 0 0 rgba(6,182,212,0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
 
-            <a href="contact.html" class="btn btn-dark mt-2 px-4">
-              Contact Me
-            </a>
-          </div>
+.animate-fade-up    { animation: fadeInUp    0.7s ease both; }
+.animate-fade-left  { animation: fadeInLeft  0.7s ease both; }
+.animate-fade-right { animation: fadeInRight 0.7s ease both; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
 
-        </div>
+/* ================================================
+   NAVBAR
+   ================================================ */
+.navbar {
+  background: var(--primary) !important;
+  padding: 14px 0;
+  transition: box-shadow var(--transition);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+.navbar.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
 
-      </div>
+.navbar-brand {
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--accent) !important;
+  letter-spacing: 1px;
+  transition: color var(--transition);
+}
+.navbar-brand:hover { color: #fff !important; }
 
-    </div>
+.nav-link {
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 6px 16px !important;
+  border-radius: 8px;
+  transition: background var(--transition), color var(--transition);
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 2px; left: 50%; right: 50%;
+  height: 2px;
+  background: var(--accent);
+  transition: left var(--transition), right var(--transition);
+  border-radius: 2px;
+}
+.nav-link:hover::after, .nav-link.active::after { left: 16px; right: 16px; }
+.nav-link.active { color: var(--accent) !important; }
+.nav-link:hover  { color: var(--accent) !important; }
 
-  </div>
+/* ================================================
+   BUTTONS
+   ================================================ */
+.btn {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px 26px;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.3px;
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+}
+.btn:hover::before { width: 260px; height: 260px; }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(6,182,212,0.4);
+}
+.btn-outline-primary {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn-outline-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(6,182,212,0.3);
+}
+.btn-dark {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.btn-dark:hover {
+  background: #1e293b;
+  border-color: #1e293b;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15,23,42,0.4);
+}
+.btn-lg { padding: 13px 36px; font-size: 1rem; }
+.btn-sm { padding: 6px 16px; font-size: 0.85rem; }
 
-</div>
+/* ================================================
+   CARDS
+   ================================================ */
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.card-title { font-weight: 700; color: var(--text-main); }
+.card-text  { color: var(--text-muted); line-height: 1.7; }
+
+/* ================================================
+   ALERTS
+   ================================================ */
+.alert {
+  border-radius: var(--radius);
+  font-weight: 500;
+  border: none;
+  padding: 14px 20px;
+  animation: fadeInUp 0.5s ease both;
+}
+.alert-info {
+  background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+  color: #0e7490;
+  border-left: 4px solid var(--accent);
+}
+.alert-success {
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+  color: #065f46;
+  border-left: 4px solid #10b981;
+}
+.alert-danger {
+  background: linear-gradient(135deg, #fee2e2, #fecaca);
+  color: #991b1b;
+  border-left: 4px solid #ef4444;
+}
+
+/* ================================================
+   BADGES
+   ================================================ */
+.badge {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.badge:hover { transform: scale(1.08); box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+.badge.bg-primary { background: var(--accent) !important; }
+
+/* ================================================
+   FORMS
+   ================================================ */
+.form-control, .form-select {
+  font-family: 'Poppins', sans-serif;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+  background: #f8fafc;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(6,182,212,0.15);
+  outline: none;
+  background: #fff;
+  transform: scale(1.01);
+}
+.form-label { font-weight: 600; font-size: 0.9rem; color: var(--text-main); margin-bottom: 6px; }
+textarea.form-control { resize: vertical; min-height: 120px; }
+
+/* ================================================
+   TABLES
+   ================================================ */
+.table {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.93rem;
+  margin-bottom: 0;
+}
+.table th {
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 14px 16px;
+}
+.table td { padding: 13px 16px; vertical-align: middle; }
+.table-hover tbody tr { transition: background var(--transition); }
+.table-hover tbody tr:hover { background: #e0f7fa !important; }
+.table-responsive { border-radius: var(--radius); overflow: hidden; }
+
+/* ================================================
+   MODALS
+   ================================================ */
+.modal-content {
+  border-radius: var(--radius);
+  border: none;
+  box-shadow: var(--shadow-lg);
+  animation: fadeInUp 0.3s ease;
+}
+.modal-header {
+  background: var(--primary);
+  color: #fff;
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 18px 24px;
+}
+.modal-title { font-weight: 700; font-size: 1.1rem; }
+.modal-header .btn-close { filter: invert(1); }
+.modal-body   { padding: 24px; }
+.modal-footer { border-top: 1px solid var(--border); padding: 16px 24px; }
+
+/* ================================================
+   CAROUSEL
+   ================================================ */
+.carousel { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md); }
+.carousel-item { min-height: 320px; display: flex; align-items: center; }
+.carousel-caption h5 { font-weight: 700; font-size: 1.4rem; text-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+.carousel-caption p  { font-size: 1rem; text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: var(--accent);
+  border-radius: 50%;
+  padding: 18px;
+  background-size: 60%;
+}
+
+/* ================================================
+   HERO (index.html)
+   ================================================ */
+.hero-section { padding: 70px 0 60px; }
+.hero-section h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.hero-section .lead {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--text-muted);
+}
+.stat-card {
+  background: var(--primary);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 22px 16px;
+  text-align: center;
+  transition: transform var(--transition), box-shadow var(--transition);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.stat-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(15,23,42,0.3); }
+.stat-card .stat-number { font-size: 2rem; font-weight: 800; color: var(--accent); }
+.stat-card .stat-label  { font-size: 0.82rem; color: #94a3b8; margin-top: 4px; }
+
+/* ================================================
+   PROFILE (about.html)
+   ================================================ */
+.profile-img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+  animation: pulse-ring 2.5s infinite, float 4s ease-in-out infinite;
+  transition: transform var(--transition);
+}
+.profile-img:hover { transform: scale(1.05); }
+
+.skill-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin: 4px 3px;
+  background: var(--light-bg);
+  border: 1.5px solid var(--accent);
+  color: var(--accent-dark);
+  transition: all var(--transition);
+}
+.skill-badge:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(6,182,212,0.3);
+}
+
+/* ================================================
+   SECTION HEADINGS
+   ================================================ */
+.section-title {
+  font-weight: 800;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  color: var(--text-main);
+  position: relative;
+  padding-bottom: 12px;
+  margin-bottom: 32px;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 50px; height: 4px;
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+/* ================================================
+   FOOTER
+   ================================================ */
+footer {
+  background: var(--primary) !important;
+  font-size: 0.88rem;
+  letter-spacing: 0.5px;
+  padding: 20px 0 !important;
+}
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { color: #fff; }
+
+/* ================================================
+   MEDIA QUERIES
+   ================================================ */
+@media (max-width: 768px) {
+  .hero-section { padding: 40px 0; }
+  .profile-img  { width: 130px; height: 130px; }
+  .stat-card    { margin-bottom: 12px; }
+  .table { font-size: 0.82rem; }
+  .table th, .table td { padding: 10px 12px; }
+  .btn-lg { padding: 11px 26px; font-size: 0.95rem; }
+  .carousel-item { min-height: 220px; }
+  .carousel-caption h5 { font-size: 1.1rem; }
+  .carousel-caption p  { font-size: 0.85rem; }
+}
+
+@media (max-width: 576px) {
+  body { font-size: 0.92rem; }
+  .navbar-brand { font-size: 1.2rem; }
+  .hero-section { padding: 30px 0; }
+  .profile-img  { width: 110px; height: 110px; }
+  .card { border-radius: 10px; }
+  .btn  { padding: 9px 20px; font-size: 0.9rem; }
+  .btn-lg { padding: 10px 22px; }
+  .modal-body   { padding: 16px; }
+  .modal-header { padding: 14px 16px; }
+  .section-title { font-size: 1.3rem; }
+  .section-title::after { width: 36px; }
+  footer { font-size: 0.82rem; }
+}
+
+@media (max-width: 380px) {
+  .hero-section h1 { font-size: 1.5rem; }
+  .badge { font-size: 0.72rem; padding: 5px 10px; }
+}
