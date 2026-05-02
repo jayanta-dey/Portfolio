@@ -1,17 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Projects</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects - Jayanta Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-dark" id="mainNav">
   <div class="container">
     <a class="navbar-brand" href="index.html">Jayanta</a>
-
-    <div class="collapse navbar-collapse show">
-      <ul class="navbar-nav ms-auto">
+    <button class="navbar-toggler border-0" type="button"
+            data-bs-toggle="collapse" data-bs-target="#nav"
+            aria-controls="nav" aria-expanded="false">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto gap-1">
         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
         <li class="nav-item"><a class="nav-link" href="education.html">Education</a></li>
@@ -22,37 +30,181 @@
   </div>
 </nav>
 
-<div class="container mt-5">
-  <h2>Projects</h2>
+<!-- ===== CONTENT ===== -->
+<div class="container py-5">
+
+  <h2 class="section-title animate-fade-up">Projects</h2>
+
+  <div class="alert alert-info animate-fade-up delay-1" role="alert">
+     Click <strong>View Details</strong> on any project to learn more.
+  </div>
 
   <div class="row g-4 mt-2">
 
-    <div class="col-md-6">
-      <div class="card shadow">
-        <div class="card-body">
-          <h5>AI-Based Mental Health Prediction</h5>
-          <p>Machine learning system for student mental health analysis.</p>
-          <button class="btn btn-primary">View</button>
+    <!-- Project 1 -->
+    <div class="col-md-6 col-lg-4 animate-fade-up delay-2">
+      <div class="card border-0 shadow h-100">
+        <div class="card-body d-flex flex-column p-4">
+          <div class="fs-2 mb-3">🧠</div>
+          <h5 class="card-title">AI-Based Mental Health Prediction</h5>
+          <p class="card-text flex-grow-1">
+            Machine learning system for analyzing student mental health indicators
+            and predicting intervention needs.
+          </p>
+          <div class="mb-3 mt-2">
+            <span class="badge bg-primary me-1">Python</span>
+            <span class="badge bg-secondary">ML</span>
+            <span class="badge bg-dark ms-1">Pandas</span>
+          </div>
+          <button class="btn btn-primary btn-sm w-100"
+                  data-bs-toggle="modal" data-bs-target="#project1Modal">
+            View Details
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="col-md-6">
-      <div class="card shadow">
-        <div class="card-body">
-          <h5>Learning Management System</h5>
-          <p>Laravel & MySQL based LMS project.</p>
-          <button class="btn btn-primary">View</button>
+    <!-- Project 2 -->
+    <div class="col-md-6 col-lg-4 animate-fade-up delay-3">
+      <div class="card border-0 shadow h-100">
+        <div class="card-body d-flex flex-column p-4">
+          <div class="fs-2 mb-3">📚</div>
+          <h5 class="card-title">Learning Management System</h5>
+          <p class="card-text flex-grow-1">
+            Full-stack Laravel & MySQL based LMS for managing courses,
+            students, and assignments with role-based access.
+          </p>
+          <div class="mb-3 mt-2">
+            <span class="badge bg-danger me-1">Laravel</span>
+            <span class="badge bg-info text-dark">MySQL</span>
+            <span class="badge bg-dark ms-1">PHP</span>
+          </div>
+          <button class="btn btn-primary btn-sm w-100"
+                  data-bs-toggle="modal" data-bs-target="#project2Modal">
+            View Details
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3 — Placeholder -->
+    <div class="col-md-6 col-lg-4 animate-fade-up delay-4">
+      <div class="card border-0 h-100"
+           style="border: 2px dashed var(--border) !important; background: transparent; box-shadow: none;">
+        <div class="card-body d-flex flex-column align-items-center justify-content-center text-center p-4">
+          <div class="fs-2 mb-3" style="color:var(--accent);">➕</div>
+          <h5 class="card-title text-muted">More Coming Soon</h5>
+          <p class="card-text small text-muted">New projects are in progress.</p>
+          <a href="contact.html" class="btn btn-outline-primary btn-sm mt-2">Collaborate</a>
         </div>
       </div>
     </div>
 
   </div>
+
 </div>
 
-<footer class="bg-dark text-white text-center p-3 mt-5">
-  © 2026 Jayanta Dey
+<!-- ===== MODAL: Project 1 ===== -->
+<div class="modal fade" id="project1Modal" tabindex="-1" aria-labelledby="project1Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="project1Label">🧠 AI-Based Mental Health Prediction</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <h6 class="fw-bold mb-3" style="color:var(--accent);">📌 Overview</h6>
+            <p>A machine learning system designed to analyze behavioral and academic data to predict student mental health needs and recommend early interventions.</p>
+            <h6 class="fw-bold mt-4 mb-2" style="color:var(--accent);">🎯 Key Features</h6>
+            <ul class="text-muted small">
+              <li>Data preprocessing with Pandas & NumPy</li>
+              <li>Classification using Random Forest & SVM</li>
+              <li>Visualization with Matplotlib</li>
+              <li>Prediction accuracy: ~85%</li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <h6 class="fw-bold mb-3" style="color:var(--accent);">🛠️ Tech Stack</h6>
+            <div>
+              <span class="badge bg-primary mb-2 me-1">Python</span>
+              <span class="badge bg-secondary mb-2 me-1">Scikit-learn</span>
+              <span class="badge bg-dark mb-2 me-1">Pandas</span>
+              <span class="badge bg-success mb-2">Matplotlib</span>
+            </div>
+            <h6 class="fw-bold mt-3 mb-2" style="color:var(--accent);">📊 Outcome</h6>
+            <div class="alert alert-success py-2 small mb-0">
+              Successfully predicted mental health risk with high accuracy using student survey data.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        <a href="contact.html" class="btn btn-primary">Discuss Project</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: Project 2 ===== -->
+<div class="modal fade" id="project2Modal" tabindex="-1" aria-labelledby="project2Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="project2Label">📚 Learning Management System</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <h6 class="fw-bold mb-3" style="color:var(--accent);">📌 Overview</h6>
+            <p>A full-stack web application built with Laravel and MySQL for managing educational content, student enrollments, and grading with role-based access control.</p>
+            <h6 class="fw-bold mt-4 mb-2" style="color:var(--accent);">🎯 Key Features</h6>
+            <ul class="text-muted small">
+              <li>Role-based access (Admin, Teacher, Student)</li>
+              <li>Course & assignment management</li>
+              <li>MySQL relational database design</li>
+              <li>Responsive Bootstrap UI</li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <h6 class="fw-bold mb-3" style="color:var(--accent);">🛠️ Tech Stack</h6>
+            <div>
+              <span class="badge bg-danger mb-2 me-1">Laravel</span>
+              <span class="badge bg-info text-dark mb-2 me-1">MySQL</span>
+              <span class="badge bg-dark mb-2 me-1">PHP</span>
+              <span class="badge bg-primary mb-2">Bootstrap</span>
+            </div>
+            <h6 class="fw-bold mt-3 mb-2" style="color:var(--accent);">📊 Outcome</h6>
+            <div class="alert alert-success py-2 small mb-0">
+              Deployed a working LMS handling multiple user roles with full CRUD operations.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        <a href="contact.html" class="btn btn-primary">Discuss Project</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="text-white text-center mt-auto">
+  <div class="container py-2">
+    © <span id="year"></span> Jayanta Dey
+  </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 20);
+  });
+</script>
 </body>
 </html>
